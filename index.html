@@ -17,327 +17,44 @@ h2{font-size:20px;margin:5px 0 14px}h3{font-size:16px;margin:0 0 8px;color:var(-
 .card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 12px}
 p{margin:7px 0}.muted,.small{color:var(--m)}.small{font-size:13px}
 label{display:block;color:var(--m);font-size:14px;margin:10px 0 5px}
-select,input[type=search]{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#101a22;color:var(--t);font:inherit}
+select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#101a22;color:var(--t);font:inherit}
 .result{border-left:3px solid var(--a);padding:10px 12px;background:var(--p2);border-radius:7px;margin-top:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-ul,ol{padding-left:20px;margin:8px 0}li{margin:5px 0}a{color:var(--a)}
-.pill{display:inline-block;background:var(--p2);padding:4px 8px;border-radius:7px;margin:3px;font-size:13px}
-.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--p2);margin-right:4px;color:var(--m)}
-footer{text-align:center;color:var(--m);font-size:12px;padding:20px 14px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
-.kv dt{color:var(--m)}.kv dd{margin:0}
-</style>
-</head>
-<body>
-<header>
-<h1>Nikon D5200</h1>
-<p>Практический помощник · ваши объективы + каталог AF-S</p>
-</header>
-<nav>
-<button class="active" data-page="birds">Птицы</button>
-<button data-page="settings">Настройки</button>
-<button data-page="weather">Погода</button>
-<button data-page="lenses">Мои объективы</button>
-<button data-page="catalog">Каталог</button>
-<button data-page="manual">Инструкция</button>
-</nav>
+ul,ol{padding-left:20px;margin:8px 0}li{margin:5px 0}a{color:var(--a)}.pill{display:inline-block;background:var(--p2);padding:4px 8px;border-radius:7px;margin:3px;font-size:13px}
+footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
+</style></head><body>
+<header><h1>Nikon D5200</h1><p>Практический помощник для съёмки птиц и работы с объективами</p></header>
+<nav><button class="active" data-page="birds">Птицы</button><button data-page="settings">Настройки</button><button data-page="weather">Погода</button><button data-page="lenses">Объективы</button><button data-page="manual">Инструкция</button></nav>
 <main>
-
-<section id="birds" class="page active">
-<h2>Съёмка птиц и дикой природы</h2>
-<div class="card">
-<h3>Подбор настроек</h3>
-<label>Сюжет</label>
-<select id="bird">
-<option value="still">Сидящая птица</option>
-<option value="moving">Птица движется / плывёт</option>
-<option value="flight">Птица в полёте</option>
-<option value="portrait">Крупный план</option>
-<option value="animal">Зверь / дикая природа</option>
-</select>
-<label>Освещение</label>
-<select id="light">
-<option value="sun">Яркое солнце</option>
-<option value="cloud">Облачно</option>
-<option value="shade">Тень / пасмурно</option>
-<option value="low">Сумерки / рассвет</option>
-</select>
-<label>Объектив</label>
-<select id="lens">
-<option value="long">Nikon 200–500mm f/5.6E VR</option>
-<option value="kit">Nikon 18–55mm f/3.5–5.6G VR II</option>
-</select>
-<div id="birdResult" class="result" aria-live="polite"></div>
-</div>
-<div class="card">
-<h3>Практические советы</h3>
-<ul>
-<li><b>AF-S</b> — для неподвижной птицы, <b>AF-C</b> — для движения и полёта.</li>
-<li>Начните с центральной точки, если птица маленькая или фон сложный.</li>
-<li>Серийная съёмка <b>CH</b> помогает поймать удачный момент.</li>
-<li>VR уменьшает дрожание камеры, но не останавливает движение объекта.</li>
-<li>На 200–500: FOCUS LIMIT ∞–6 м ускоряет захват, если объект дальше 6 м.</li>
-<li>VR SPORT — для проводки и быстрых объектов; NORMAL — для статики.</li>
-</ul>
-</div>
-</section>
-
-<section id="settings" class="page">
-<h2>Режимы и настройки</h2>
-<div class="card">
-<h3>P, S, A и M</h3>
-<ul>
-<li><b>P</b> — камера выбирает пару выдержка/диафрагма; универсальный режим.</li>
-<li><b>S</b> — вы задаёте выдержку, камера выбирает диафрагму; удобен для движения и птиц.</li>
-<li><b>A</b> — вы задаёте диафрагму, камера выбирает выдержку; контроль глубины резкости.</li>
-<li><b>M</b> — ручная установка выдержки и диафрагмы.</li>
-</ul>
-</div>
-<div class="card">
-<h3>Стартовые выдержки (ориентиры)</h3>
-<div class="grid">
-<div><span class="pill">Сидит</span><p>1/1000–1/1600 с</p></div>
-<div><span class="pill">Движется</span><p>1/1600–1/2000 с</p></div>
-<div><span class="pill">В полёте</span><p>1/2000–1/3200 с</p></div>
-<div><span class="pill">Крупный план</span><p>1/800–1/1250 с</p></div>
-</div>
-<p class="small">Корректируйте по освещению, фокусному расстоянию и скорости. С VR можно чуть длиннее, но не для быстрого движения объекта.</p>
-</div>
-<div class="card">
-<h3>Фокусировка и ISO</h3>
-<ul>
-<li>AF-S — неподвижный объект; AF-C — движущийся; AF-A — автоматический выбор камерой.</li>
-<li>Для движения: динамическая зона 9/21/39 точек или 3D-слежение.</li>
-<li>ISO на D5200: до 1600 почти чисто, 3200 приемлемо, 6400 — крайний случай (лучше RAW).</li>
-<li>Auto ISO: задайте максимум (3200–6400) и минимальную выдержку. Для 200–500 ставьте мин. выдержку 1/1000 с.</li>
-</ul>
-</div>
-<div class="card">
-<h3>Характеристики камеры</h3>
-<dl class="kv">
-<dt>Матрица</dt><dd>24,1 Мп DX, кроп 1,5×</dd>
-<dt>ISO</dt><dd>100–6400 + Hi1/Hi2</dd>
-<dt>Выдержка</dt><dd>30 с – 1/4000 с</dd>
-<dt>AF</dt><dd>39 точек (9 крестовых)</dd>
-<dt>Серия</dt><dd>до 5 кадр/с</dd>
-<dt>Вспышка</dt><dd>синхронизация до 1/200 с</dd>
-</dl>
-<p class="small">В камере нет мотора AF → автофокус только с AF-S / AF-I / AF-P объективами.</p>
-</div>
-</section>
-
-<section id="weather" class="page">
-<h2>Погода и условия съёмки</h2>
-<div class="card">
-<h3>Подбор по условиям</h3>
-<label>Освещение / погода</label>
-<select id="conditions">
-<option value="sun">Яркое солнце</option>
-<option value="cloud">Облачно</option>
-<option value="overcast">Пасмурно / сильная облачность</option>
-<option value="dawn">Рассвет / сумерки</option>
-<option value="rain">Дождь / высокая влажность</option>
-<option value="cold">Холод (около 0 °C и ниже)</option>
-<option value="hot">Жара (+30 °C и выше)</option>
-</select>
-<label>Ветер</label>
-<select id="wind">
-<option value="calm">Слабый / отсутствует</option>
-<option value="moderate">Умеренный</option>
-<option value="strong">Сильный</option>
-</select>
-<div id="weatherResult" class="result" aria-live="polite"></div>
-</div>
-<div class="card">
-<h3>Официальные условия эксплуатации (руководство Nikon)</h3>
-<ul>
-<li>Температура: <b>0 … +40 °C</b></li>
-<li>Влажность: <b>≤ 85 %</b> (без конденсата)</li>
-</ul>
-<p class="small">Ниже 0 °C батарея садится быстрее. При резком переносе с холода в тепло — конденсат. Не оставляйте камеру на солнцепёке в закрытой машине.</p>
-</div>
-<div class="card">
-<h3>Практические меры</h3>
-<ul>
-<li><b>Холод:</b> запасной аккумулятор в тёплом кармане; не вносите камеру сразу в тепло — дайте согреться в сумке.</li>
-<li><b>Дождь / пыль:</b> дождевик или пакет; меняйте объективы в укрытии. D5200 и китовые объективы не имеют полной влагозащиты.</li>
-<li><b>Ветер + 200–500:</b> короткая выдержка, монопод, VR SPORT при проводке.</li>
-<li><b>Солнце:</b> бленда, следите за жёсткими тенями и контровым светом.</li>
-</ul>
-</div>
-</section>
-
-<section id="lenses" class="page">
-<h2>Ваши объективы</h2>
-<div class="card">
-<h3>Nikon AF-S NIKKOR 200–500mm f/5.6E ED VR</h3>
-<span class="tag">Ваш супертеле</span> <span class="tag">FX</span> <span class="tag">VR</span>
-<p><b>На D5200:</b> угол обзора ≈ 300–750 мм (полный кадр).</p>
-<ul>
-<li>Постоянная максимальная диафрагма f/5.6 на всём диапазоне.</li>
-<li>Мин. дистанция 2,2 м · фильтр 95 мм · вес ≈ 2,3 кг.</li>
-<li><b>M/A–M</b>: автофокус с ручной подстройкой или только ручной.</li>
-<li><b>FOCUS LIMIT:</b> FULL или ∞–6 м. Если объект дальше 6 м — ставьте ∞–6 м, AF быстрее.</li>
-<li><b>VR:</b> NORMAL (статика) / SPORT (движение, проводка). На штативе — OFF.</li>
-<li>Тяжёлый: монопод или штатив, держите за штативное кольцо. Бленда HB-71.</li>
-<li>Совместим с TC-14E III (на D5200 AF может работать на f/8).</li>
-</ul>
-</div>
-<div class="card">
-<h3>Nikon AF-S DX NIKKOR 18–55mm f/3.5–5.6G VR II</h3>
-<span class="tag">Ваш кит</span> <span class="tag">DX</span> <span class="tag">VR</span>
-<p><b>На D5200:</b> угол обзора ≈ 27–82,5 мм (полный кадр).</p>
-<ul>
-<li>Диафрагма f/3.5 (18 мм) – f/5.6 (55 мм).</li>
-<li>Мин. дистанция ≈ 0,25–0,28 м · фильтр 52 мм · вес ≈ 195 г.</li>
-<li>Складной: перед съёмкой разблокируйте из LOCK.</li>
-<li>Переключатель <b>A–M</b>. VR ON/OFF (на штативе выключайте).</li>
-<li>Резче всего на f/5.6–f/8. Открытая диафрагма — для боке и слабого света.</li>
-</ul>
-</div>
-<p class="small">Оба объектива AF-S → полный автофокус на D5200.</p>
-</section>
-
-<section id="catalog" class="page">
-<h2>Каталог объективов Nikon (AF-S)</h2>
-<input type="search" id="lensSearch" placeholder="Поиск по названию или типу…">
-<p class="small" style="margin-top:8px">Популярные AF-S объективы, совместимые с D5200. AF работает только с AF-S / AF-I / AF-P. FX-объективы дают кроп 1,5×.</p>
-<div id="catalogList"></div>
-</section>
-
-<section id="manual" class="page">
-<h2>Краткая инструкция D5200</h2>
-<div class="card">
-<h3>Перед съёмкой</h3>
-<ol>
-<li>Зарядите аккумулятор, проверьте карту памяти.</li>
-<li>Установите объектив и снимите крышки.</li>
-<li>Для 18–55mm разблокируйте выдвижной механизм.</li>
-<li>Выберите P, S, A или M.</li>
-<li>Выберите AF-S или AF-C по характеру движения объекта.</li>
-<li>Проверьте качество изображения и остаток места на карте.</li>
-</ol>
-</div>
-<div class="card">
-<h3>Полезные рекомендации</h3>
-<ul>
-<li>NEF (RAW) оставляет больше возможностей для обработки; JPEG удобнее для быстрой отправки.</li>
-<li>Экспокоррекция ± помогает осветлить или затемнить кадр в автоматических режимах.</li>
-<li>Для птиц используйте короткую выдержку и серийную съёмку CH.</li>
-<li>Проверяйте резкость увеличением снимка на экране.</li>
-<li>Правило выдержки без штатива: 1 / (фокусное × 1,5). С VR можно на 2–4 ступени длиннее.</li>
-</ul>
-</div>
-<div class="card">
-<h3>Сценарные режимы (кратко)</h3>
-<ul>
-<li>Портрет, Пейзаж, Дети, Спорт, Макро, Ночной портрет, Ночной пейзаж.</li>
-<li>Пляж/снег, Закат, Рассвет/сумерки, Вечеринка, Свеча, Цветы, Осенние цвета.</li>
-</ul>
-</div>
-<div class="card">
-<h3>Официальное руководство Nikon</h3>
-<p><a href="https://download.nikonimglib.com/archive2/HsWfs00Itgyr01gXy0E10Dgvm832/D5200VRRM_%28Ru%2901.pdf" target="_blank" rel="noopener">Открыть русское руководство D5200 (PDF)</a></p>
-<p><a href="https://downloadcenter.nikonimglib.com/" target="_blank" rel="noopener">Nikon Download Center</a></p>
-</div>
-</section>
-
-</main>
-<footer>Nikon D5200 Photo Assistant · Неофициальный справочник. Сверяйте точные характеристики с руководством Nikon.</footer>
-
+<section id="birds" class="page active"><h2>Съёмка птиц</h2>
+<div class="card"><h3>Подбор настроек</h3>
+<label>Сюжет</label><select id="bird"><option value="still">Сидящая птица</option><option value="moving">Птица движется</option><option value="flight">Птица в полёте</option><option value="portrait">Крупный план</option></select>
+<label>Освещение</label><select id="light"><option value="sun">Яркое солнце</option><option value="cloud">Облачно</option><option value="shade">Тень / пасмурно</option><option value="low">Сумерки</option></select>
+<label>Объектив</label><select id="lens"><option value="long">Nikon 200–500mm f/5.6E VR</option><option value="kit">Nikon 18–55mm f/3.5–5.6G VR II</option></select>
+<div id="birdResult" class="result" aria-live="polite"></div></div>
+<div class="card"><h3>Практические советы</h3><ul><li>AF-S — для неподвижной птицы, AF-C — для движения.</li><li>Начните с центральной точки фокусировки, если птица небольшая или фон сложный.</li><li>Серийная съёмка CH помогает поймать удачный момент.</li><li>VR уменьшает дрожание камеры, но не останавливает движение птицы.</li></ul></div></section>
+<section id="settings" class="page"><h2>Режимы и настройки</h2>
+<div class="card"><h3>P, S, A и M</h3><ul><li><b>P</b> — камера выбирает пару выдержка/диафрагма; универсальный режим.</li><li><b>S</b> — вы задаёте выдержку, камера выбирает диафрагму; удобен для движения и птиц.</li><li><b>A</b> — вы задаёте диафрагму, камера выбирает выдержку; контроль глубины резкости.</li><li><b>M</b> — ручная установка выдержки и диафрагмы.</li></ul></div>
+<div class="card"><h3>Стартовые выдержки</h3><div class="grid"><div><span class="pill">Сидит</span><p>1/1000–1/1600 с</p></div><div><span class="pill">Движется</span><p>1/1600–1/2000 с</p></div><div><span class="pill">В полёте</span><p>1/2000–1/3200 с</p></div></div><p class="small">Ориентиры. Корректируйте их по освещению, фокусному расстоянию и скорости движения.</p></div>
+<div class="card"><h3>Фокусировка и ISO</h3><ul><li>AF-S — неподвижный объект; AF-C — движущийся; AF-A — автоматический выбор камерой.</li><li>Для движения попробуйте динамическую область AF 9, 21 или 39 точек.</li><li>Auto ISO можно ограничить максимумом 3200 или 6400 в зависимости от допустимого шума.</li><li>Стандартный диапазон ISO D5200 — 100–6400; расширенные Hi значения дают больше шума.</li></ul></div></section>
+<section id="weather" class="page"><h2>Погода и условия съёмки</h2>
+<div class="card"><h3>Выберите условия</h3><label>Освещение</label><select id="conditions"><option value="sun">Солнце</option><option value="cloud">Облачно</option><option value="overcast">Пасмурно</option><option value="dawn">Рассвет / сумерки</option></select>
+<label>Ветер</label><select id="wind"><option value="calm">Штиль или слабый</option><option value="moderate">Умеренный</option><option value="strong">Сильный</option></select><div id="weatherResult" class="result"></div></div>
+<p class="small">Раздел даёт рекомендации по выбранным условиям и не загружает текущий прогноз из интернета.</p>
+<div class="card"><h3>Перед выходом</h3><ul><li>Проверьте осадки и порывы ветра.</li><li>Возьмите запасной аккумулятор и свободную карту памяти.</li><li>Защитите камеру и объектив от дождя, снега и пыли.</li><li>В холод избегайте резкого переноса камеры в тёплое влажное помещение.</li></ul></div></section>
+<section id="lenses" class="page"><h2>Ваши объективы</h2>
+<div class="card"><h3>Nikon AF-S NIKKOR 200–500mm f/5.6E ED VR</h3><p><b>Назначение:</b> птицы, дикая природа, удалённые объекты.</p><p><b>На D5200:</b> угол обзора эквивалентен примерно 300–750 мм на полном кадре.</p><ul><li>Постоянная максимальная диафрагма f/5.6.</li><li>M/A — автофокус с ручной коррекцией.</li><li>FOCUS LIMIT: FULL или ∞–6m; ограничение полезно, если объект дальше 6 м.</li><li>VR ON/OFF; NORMAL для обычной съёмки, SPORT для динамики и проводки.</li><li>VR компенсирует дрожание камеры, но не замораживает движение птицы.</li></ul></div>
+<div class="card"><h3>Nikon AF-S DX NIKKOR 18–55mm f/3.5–5.6G VR II</h3><p><b>Назначение:</b> пейзажи, путешествия, повседневная съёмка.</p><p><b>На D5200:</b> угол обзора эквивалентен примерно 27–82,5 мм на полном кадре.</p><ul><li>Складной объектив: перед съёмкой переведите его из LOCK в рабочее положение.</li><li>Переключатель A/M — автоматическая или ручная фокусировка.</li><li>VR ON/OFF — оптическая стабилизация.</li><li>Диаметр фильтра 52 мм; минимальная дистанция фокусировки около 28 см.</li></ul></div></section>
+<section id="manual" class="page"><h2>Краткая инструкция D5200</h2>
+<div class="card"><h3>Перед съёмкой</h3><ol><li>Зарядите аккумулятор, проверьте карту памяти.</li><li>Установите объектив и снимите крышки.</li><li>Для 18–55mm разблокируйте выдвижной механизм.</li><li>Выберите P, S, A или M.</li><li>Выберите AF-S или AF-C по характеру движения объекта.</li><li>Проверьте качество изображения и остаток места на карте.</li></ol></div>
+<div class="card"><h3>Полезные рекомендации</h3><ul><li>NEF (RAW) оставляет больше возможностей для обработки; JPEG удобнее для быстрой отправки.</li><li>Экспокоррекция ± помогает осветлить или затемнить кадр в автоматических режимах.</li><li>Для птиц используйте короткую выдержку и серийную съёмку.</li><li>Проверяйте резкость увеличением снимка на экране.</li></ul></div>
+<div class="card"><h3>Официальное руководство Nikon</h3><p><a href="https://download.nikonimglib.com/archive2/HsWfs00Itgyr01gXy0E10Dgvm832/D5200VRRM_%28Ru%2901.pdf" target="_blank" rel="noopener">Открыть русское руководство D5200 (PDF)</a></p><p><a href="https://downloadcenter.nikonimglib.com/" target="_blank" rel="noopener">Nikon Download Center</a></p></div></section>
+</main><footer>Nikon D5200 Photo Assistant · Неофициальный справочник. Сверяйте точные характеристики с руководством Nikon.</footer>
 <script>
 const $=id=>document.getElementById(id);
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  $(b.dataset.page).classList.add('active');
-  scrollTo(0,0);
-}));
-
-function bird(){
-  let b=$('bird').value, l=$('light').value, ln=$('lens').value;
-  let sh={
-    still:'1/1000–1/1600 с',
-    moving:'1/1600–1/2000 с',
-    flight:'1/2000–1/3200 с',
-    portrait:'1/800–1/1250 с',
-    animal:'1/500–1/1000 с'
-  }[b];
-  let iso={sun:'ISO 100–400',cloud:'ISO 400–800',shade:'ISO 800–1600',low:'ISO 1600–6400'}[l];
-  let af=(b==='still'||b==='portrait')?'AF-S':'AF-C';
-  let zone=(b==='flight'||b==='moving')?'Dynamic 39 или 3D':'центральная точка или Dynamic 21';
-  let dia=ln==='long'?'f/5.6 (постоянная)':'f/5.6–f/8 по возможности';
-  let extra=ln==='long'?'FOCUS LIMIT ∞–6 м при объектах дальше 6 м. VR: NORMAL для статики, SPORT для движения.':'VR включён. На 55 мм легче получить боке.';
-  $('birdResult').innerHTML=`<b>Режим:</b> S<br><b>Выдержка:</b> ${sh}<br><b>ISO:</b> ${iso}, при необходимости Auto ISO<br><b>Диафрагма:</b> ${dia}<br><b>Фокус:</b> ${af}, ${zone}<br><b>Серия:</b> CH для движения<br><b>Дополнительно:</b> ${extra}`;
-}
-
-function weather(){
-  let c=$('conditions').value, w=$('wind').value;
-  let a={
-    sun:'На солнце можно держать ISO ниже; следите за жёсткими тенями и контровым светом. Используйте бленду.',
-    cloud:'Рассеянный свет часто даёт равномерную экспозицию; контролируйте выдержку.',
-    overcast:'Света меньше: поднимите ISO или откройте диафрагму, сохраняя короткую выдержку.',
-    dawn:'Свет слабый: открытая диафрагма + Auto ISO, следите за смазом. Штатив/монопод полезны.',
-    rain:'Защитите камеру и объектив (пакет/дождевик). Меняйте объективы в укрытии. После — просушите.',
-    cold:'Батарея садится быстрее — держите запасной в тепле. Не вносите камеру сразу в тёплое помещение.',
-    hot:'Не оставляйте на солнцепёке. Следите за перегревом при длинной серийной съёмке.'
-  }[c];
-  let v={
-    calm:'Слабый ветер облегчает съёмку с длинным фокусным расстоянием.',
-    moderate:'При умеренном ветре используйте устойчивую стойку или монопод.',
-    strong:'При сильном ветре особенно важна короткая выдержка и надёжный хват / штатив.'
-  }[w];
-  $('weatherResult').textContent=a+' '+v;
-}
-
-const CATALOG=[
-  {name:"AF-S DX NIKKOR 10–24mm f/3.5–4.5G ED",type:"Широкий зум DX",note:"Ультраширокий для пейзажа и интерьеров."},
-  {name:"AF-S DX NIKKOR 12–24mm f/4G ED-IF",type:"Широкий зум DX",note:"Постоянная f/4, резкий."},
-  {name:"AF-S DX NIKKOR 16–80mm f/2.8–4E ED VR",type:"Стандартный зум DX",note:"Отличный универсал, светлее кита."},
-  {name:"AF-S DX NIKKOR 16–85mm f/3.5–5.6G ED VR",type:"Стандартный зум DX",note:"Хороший walk-around."},
-  {name:"AF-S DX NIKKOR 17–55mm f/2.8G ED-IF",type:"Стандартный зум DX",note:"Профессиональный постоянный f/2.8."},
-  {name:"AF-S DX NIKKOR 18–55mm f/3.5–5.6G VR II",type:"Кит DX",note:"Ваш кит-объектив."},
-  {name:"AF-S DX NIKKOR 18–105mm f/3.5–5.6G ED VR",type:"Стандартный зум DX",note:"Популярный расширенный кит."},
-  {name:"AF-S DX NIKKOR 18–140mm f/3.5–5.6G ED VR",type:"Стандартный зум DX",note:"Удобный travel-зум."},
-  {name:"AF-S DX NIKKOR 18–200mm f/3.5–5.6G ED VR II",type:"Суперзум DX",note:"Один объектив на всё."},
-  {name:"AF-S DX NIKKOR 18–300mm f/3.5–6.3G ED VR",type:"Суперзум DX",note:"Максимальный диапазон DX."},
-  {name:"AF-S DX NIKKOR 35mm f/1.8G",type:"Фикс DX",note:"Лёгкий и резкий «полтинник» для DX."},
-  {name:"AF-S DX NIKKOR 40mm f/2.8G Micro",type:"Макро DX",note:"Макро 1:1, компактный."},
-  {name:"AF-S DX NIKKOR 55–200mm f/4–5.6G ED VR II",type:"Телезум DX",note:"Лёгкий теле для начала."},
-  {name:"AF-S DX NIKKOR 55–300mm f/4.5–5.6G ED VR",type:"Телезум DX",note:"Дальше, чем 55–200."},
-  {name:"AF-S NIKKOR 14–24mm f/2.8G ED",type:"Широкий зум FX",note:"Легендарный ультраширокий."},
-  {name:"AF-S NIKKOR 16–35mm f/4G ED VR",type:"Широкий зум FX",note:"С VR, удобен на DX."},
-  {name:"AF-S NIKKOR 24–70mm f/2.8G ED",type:"Стандартный зум FX",note:"Профессиональный стандарт."},
-  {name:"AF-S NIKKOR 24–120mm f/4G ED VR",type:"Стандартный зум FX",note:"Универсальный с VR."},
-  {name:"AF-S NIKKOR 50mm f/1.8G",type:"Фикс FX",note:"Классика, портрет на DX (≈75 мм)."},
-  {name:"AF-S NIKKOR 50mm f/1.4G",type:"Фикс FX",note:"Светлее, мягче боке."},
-  {name:"AF-S NIKKOR 85mm f/1.8G",type:"Фикс FX",note:"Отличный портретный (≈127 мм на DX)."},
-  {name:"AF-S NIKKOR 70–200mm f/2.8G ED VR II",type:"Телезум FX",note:"Профессиональный теле."},
-  {name:"AF-S NIKKOR 70–200mm f/4G ED VR",type:"Телезум FX",note:"Легче и дешевле 2.8."},
-  {name:"AF-S NIKKOR 70–300mm f/4.5–5.6G ED VR",type:"Телезум FX",note:"Популярный недорогой теле."},
-  {name:"AF-S NIKKOR 80–400mm f/4.5–5.6G ED VR",type:"Супертеле FX",note:"Альтернатива 200–500."},
-  {name:"AF-S NIKKOR 200–500mm f/5.6E ED VR",type:"Супертеле FX",note:"Ваш супертелеобъектив."},
-  {name:"AF-S NIKKOR 300mm f/4E PF ED VR",type:"Фикс теле FX",note:"Компактный 300 мм (Phase Fresnel)."},
-  {name:"AF-S Micro NIKKOR 60mm f/2.8G ED",type:"Макро FX",note:"Классическое макро 1:1."},
-  {name:"AF-S Micro NIKKOR 105mm f/2.8G IF-ED VR",type:"Макро FX",note:"Макро с VR."}
-];
-
-function drawCatalog(q){
-  q=(q||"").toLowerCase().trim();
-  let list=CATALOG.filter(l=>!q||(l.name+" "+l.type+" "+l.note).toLowerCase().includes(q));
-  $('catalogList').innerHTML=list.map(l=>`
-    <div class="card">
-      <h3 style="font-size:15px;margin-bottom:6px">${l.name}</h3>
-      <span class="tag">${l.type}</span>
-      <p class="small" style="margin-top:8px">${l.note}</p>
-    </div>`).join("")||'<p class="muted">Ничего не найдено.</p>';
-}
-
-['bird','light','lens'].forEach(id=>$(id).addEventListener('change',bird));
-['conditions','wind'].forEach(id=>$(id).addEventListener('change',weather));
-$('lensSearch').addEventListener('input',e=>drawCatalog(e.target.value));
-bird();weather();drawCatalog();
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');scrollTo(0,0)}));
+function bird(){let b=$('bird').value,l=$('light').value,ln=$('lens').value;let sh={still:'1/1000–1/1600 с',moving:'1/1600–1/2000 с',flight:'1/2000–1/3200 с',portrait:'1/800–1/1250 с'}[b];let iso={sun:'ISO 100–400',cloud:'ISO 400–800',shade:'ISO 800–1600',low:'ISO 1600–6400'}[l];$('birdResult').innerHTML=`<b>Режим:</b> S<br><b>Выдержка:</b> ${sh}<br><b>ISO:</b> ${iso}, при необходимости Auto ISO<br><b>Диафрагма:</b> ${ln==='long'?'f/5.6, если нужен максимум света':'по возможности f/5.6–f/8'}<br><b>Фокус:</b> ${b==='still'||b==='portrait'?'AF-S':'AF-C'}<br><b>Серия:</b> CH для движения`;}
+function weather(){let c=$('conditions').value,w=$('wind').value;let a={sun:'На солнце можно держать ISO ниже; следите за жёсткими тенями.',cloud:'Рассеянный свет часто даёт равномерную экспозицию; контролируйте выдержку.',overcast:'Света меньше: поднимите ISO или откройте диафрагму, сохраняя короткую выдержку.',dawn:'Свет слабый: используйте открытую диафрагму и Auto ISO, следите за смазом.'}[c];let v={calm:'Слабый ветер облегчает съёмку с длинным фокусным расстоянием.',moderate:'При умеренном ветре используйте устойчивую стойку.',strong:'При сильном ветре особенно важна короткая выдержка и надёжный хват.'}[w];$('weatherResult').textContent=a+' '+v;}
+['bird','light','lens'].forEach(id=>$(id).addEventListener('change',bird));['conditions','wind'].forEach(id=>$(id).addEventListener('change',weather));bird();weather();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+</script></body></html>
