@@ -1,60 +1,536 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17212b"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Nikon D5200">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Nikon D5200 — помощник фотографа</title>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="D5200">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Nikon D5200 — Про помощник</title>
 <style>
-:root{color-scheme:dark;--bg:#101820;--p:#1b2833;--p2:#243542;--t:#f2f5f7;--m:#aebbc5;--a:#e3b341;--line:#344754}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:22px 18px 16px;background:linear-gradient(135deg,#17212b,#304553);border-bottom:1px solid var(--line)}
-h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:var(--m);font-size:14px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#131e27;position:sticky;top:0;z-index:5}
-nav button{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:9px 13px;background:var(--p);color:var(--t);font-size:14px}
-nav button.active{background:var(--a);color:#18212a;border-color:var(--a);font-weight:700}
-main{max-width:850px;margin:auto;padding:16px 14px 40px}.page{display:none}.page.active{display:block}
-h2{font-size:20px;margin:5px 0 14px}h3{font-size:16px;margin:0 0 8px;color:var(--a)}
-.card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 12px}
-p{margin:7px 0}.muted,.small{color:var(--m)}.small{font-size:13px}
-label{display:block;color:var(--m);font-size:14px;margin:10px 0 5px}
-select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#101a22;color:var(--t);font:inherit}
-.result{border-left:3px solid var(--a);padding:10px 12px;background:var(--p2);border-radius:7px;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-ul,ol{padding-left:20px;margin:8px 0}li{margin:5px 0}a{color:var(--a)}.pill{display:inline-block;background:var(--p2);padding:4px 8px;border-radius:7px;margin:3px;font-size:13px}
-footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
-</style></head><body>
-<header><h1>Nikon D5200</h1><p>Практический помощник для съёмки птиц и работы с объективами</p></header>
-<nav><button class="active" data-page="birds">Птицы</button><button data-page="settings">Настройки</button><button data-page="weather">Погода</button><button data-page="lenses">Объективы</button><button data-page="manual">Инструкция</button></nav>
+:root{
+  --bg:#0f161d;--surf:#1a2530;--surf2:#243240;--ink:#eef2f5;--mut:#9aabba;
+  --line:#2f4150;--acc:#e3b341;--onacc:#121a22;--warn:#ff8a80;--ok:#81c784;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0);
+}
+header{
+  background:linear-gradient(145deg,#17212b 0%,#2a3d4d 100%);
+  color:#f2f5f7;padding:calc(env(safe-area-inset-top,0) + 18px) 18px 16px;
+  border-bottom:1px solid var(--line);
+}
+h1{font-size:22px;margin:0 0 3px;letter-spacing:-.02em}
+header p{margin:0;color:#aebbc5;font-size:13.5px}
+nav{
+  display:flex;gap:7px;overflow-x:auto;padding:10px 12px;
+  background:#121a22;position:sticky;top:0;z-index:20;
+  border-bottom:1px solid var(--line);scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:var(--surf);
+  border-radius:999px;padding:9px 14px;min-height:42px;white-space:nowrap;
+  color:var(--ink);font:inherit;cursor:pointer;
+}
+.chip[aria-pressed="true"],.chip.active{
+  background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700;
+}
+main{max-width:680px;margin:0 auto;padding:8px 14px 48px}
+h2{font-size:12px;font-weight:600;color:var(--mut);margin:18px 0 8px;
+  text-transform:uppercase;letter-spacing:.05em}
+h3{font-size:16px;margin:0 0 10px;color:var(--acc)}
+.card{
+  background:var(--surf);border:1px solid var(--line);
+  border-radius:var(--radius);padding:15px;margin:0 0 12px;
+}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:520px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.sc{
+  border:1px solid var(--line);background:var(--surf2);border-radius:12px;
+  padding:11px 10px;min-height:50px;text-align:left;font-size:13.5px;
+  color:var(--ink);cursor:pointer;
+}
+.sc[aria-pressed="true"]{border-color:var(--acc);background:#2d3e2a;font-weight:600}
+label{display:block;color:var(--mut);font-size:13px;margin:10px 0 5px}
+select,input[type=search]{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:#101820;color:var(--ink);font:inherit;
+}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.tip{margin:11px 0 0;font-size:13.5px;color:var(--mut);line-height:1.4}
+.warn{color:var(--warn);font-size:13.5px;margin:8px 0}
+.ok{color:var(--ok)}
+.note{font-size:13px;color:var(--mut);margin:10px 0}
+.tag{
+  display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;
+  background:var(--surf2);margin:0 4px 4px 0;color:var(--mut);
+}
+.hide{display:none!important}
+ul,ol{margin:8px 0;padding-left:18px}li{margin:5px 0}
+a{color:var(--acc)}
+footer{text-align:center;padding:18px 14px 28px;font-size:12px;color:var(--mut)}
+.pill{display:inline-block;background:var(--surf2);padding:3px 9px;border-radius:8px;font-size:13px;margin:2px}
+.result-box{
+  border-left:3px solid var(--acc);padding:12px 14px;background:var(--surf2);
+  border-radius:0 10px 10px 0;margin-top:12px;font-size:14.5px;
+}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.quick div{background:var(--surf2);border-radius:10px;padding:10px;text-align:center}
+.quick b{display:block;font-size:15px;margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nikon D5200 Pro</h1>
+  <p>Ваши объективы · каталог AF-S · погода · настройки</p>
+</header>
+
+<nav id="nav">
+  <button class="chip active" data-p="shoot">Съёмка</button>
+  <button class="chip" data-p="lenses">Мои объективы</button>
+  <button class="chip" data-p="catalog">Каталог</button>
+  <button class="chip" data-p="cam">Камера</button>
+  <button class="chip" data-p="weather">Погода</button>
+  <button class="chip" data-p="rules">Правила</button>
+</nav>
+
 <main>
-<section id="birds" class="page active"><h2>Съёмка птиц</h2>
-<div class="card"><h3>Подбор настроек</h3>
-<label>Сюжет</label><select id="bird"><option value="still">Сидящая птица</option><option value="moving">Птица движется</option><option value="flight">Птица в полёте</option><option value="portrait">Крупный план</option></select>
-<label>Освещение</label><select id="light"><option value="sun">Яркое солнце</option><option value="cloud">Облачно</option><option value="shade">Тень / пасмурно</option><option value="low">Сумерки</option></select>
-<label>Объектив</label><select id="lens"><option value="long">Nikon 200–500mm f/5.6E VR</option><option value="kit">Nikon 18–55mm f/3.5–5.6G VR II</option></select>
-<div id="birdResult" class="result" aria-live="polite"></div></div>
-<div class="card"><h3>Практические советы</h3><ul><li>AF-S — для неподвижной птицы, AF-C — для движения.</li><li>Начните с центральной точки фокусировки, если птица небольшая или фон сложный.</li><li>Серийная съёмка CH помогает поймать удачный момент.</li><li>VR уменьшает дрожание камеры, но не останавливает движение птицы.</li></ul></div></section>
-<section id="settings" class="page"><h2>Режимы и настройки</h2>
-<div class="card"><h3>P, S, A и M</h3><ul><li><b>P</b> — камера выбирает пару выдержка/диафрагма; универсальный режим.</li><li><b>S</b> — вы задаёте выдержку, камера выбирает диафрагму; удобен для движения и птиц.</li><li><b>A</b> — вы задаёте диафрагму, камера выбирает выдержку; контроль глубины резкости.</li><li><b>M</b> — ручная установка выдержки и диафрагмы.</li></ul></div>
-<div class="card"><h3>Стартовые выдержки</h3><div class="grid"><div><span class="pill">Сидит</span><p>1/1000–1/1600 с</p></div><div><span class="pill">Движется</span><p>1/1600–1/2000 с</p></div><div><span class="pill">В полёте</span><p>1/2000–1/3200 с</p></div></div><p class="small">Ориентиры. Корректируйте их по освещению, фокусному расстоянию и скорости движения.</p></div>
-<div class="card"><h3>Фокусировка и ISO</h3><ul><li>AF-S — неподвижный объект; AF-C — движущийся; AF-A — автоматический выбор камерой.</li><li>Для движения попробуйте динамическую область AF 9, 21 или 39 точек.</li><li>Auto ISO можно ограничить максимумом 3200 или 6400 в зависимости от допустимого шума.</li><li>Стандартный диапазон ISO D5200 — 100–6400; расширенные Hi значения дают больше шума.</li></ul></div></section>
-<section id="weather" class="page"><h2>Погода и условия съёмки</h2>
-<div class="card"><h3>Выберите условия</h3><label>Освещение</label><select id="conditions"><option value="sun">Солнце</option><option value="cloud">Облачно</option><option value="overcast">Пасмурно</option><option value="dawn">Рассвет / сумерки</option></select>
-<label>Ветер</label><select id="wind"><option value="calm">Штиль или слабый</option><option value="moderate">Умеренный</option><option value="strong">Сильный</option></select><div id="weatherResult" class="result"></div></div>
-<p class="small">Раздел даёт рекомендации по выбранным условиям и не загружает текущий прогноз из интернета.</p>
-<div class="card"><h3>Перед выходом</h3><ul><li>Проверьте осадки и порывы ветра.</li><li>Возьмите запасной аккумулятор и свободную карту памяти.</li><li>Защитите камеру и объектив от дождя, снега и пыли.</li><li>В холод избегайте резкого переноса камеры в тёплое влажное помещение.</li></ul></div></section>
-<section id="lenses" class="page"><h2>Ваши объективы</h2>
-<div class="card"><h3>Nikon AF-S NIKKOR 200–500mm f/5.6E ED VR</h3><p><b>Назначение:</b> птицы, дикая природа, удалённые объекты.</p><p><b>На D5200:</b> угол обзора эквивалентен примерно 300–750 мм на полном кадре.</p><ul><li>Постоянная максимальная диафрагма f/5.6.</li><li>M/A — автофокус с ручной коррекцией.</li><li>FOCUS LIMIT: FULL или ∞–6m; ограничение полезно, если объект дальше 6 м.</li><li>VR ON/OFF; NORMAL для обычной съёмки, SPORT для динамики и проводки.</li><li>VR компенсирует дрожание камеры, но не замораживает движение птицы.</li></ul></div>
-<div class="card"><h3>Nikon AF-S DX NIKKOR 18–55mm f/3.5–5.6G VR II</h3><p><b>Назначение:</b> пейзажи, путешествия, повседневная съёмка.</p><p><b>На D5200:</b> угол обзора эквивалентен примерно 27–82,5 мм на полном кадре.</p><ul><li>Складной объектив: перед съёмкой переведите его из LOCK в рабочее положение.</li><li>Переключатель A/M — автоматическая или ручная фокусировка.</li><li>VR ON/OFF — оптическая стабилизация.</li><li>Диаметр фильтра 52 мм; минимальная дистанция фокусировки около 28 см.</li></ul></div></section>
-<section id="manual" class="page"><h2>Краткая инструкция D5200</h2>
-<div class="card"><h3>Перед съёмкой</h3><ol><li>Зарядите аккумулятор, проверьте карту памяти.</li><li>Установите объектив и снимите крышки.</li><li>Для 18–55mm разблокируйте выдвижной механизм.</li><li>Выберите P, S, A или M.</li><li>Выберите AF-S или AF-C по характеру движения объекта.</li><li>Проверьте качество изображения и остаток места на карте.</li></ol></div>
-<div class="card"><h3>Полезные рекомендации</h3><ul><li>NEF (RAW) оставляет больше возможностей для обработки; JPEG удобнее для быстрой отправки.</li><li>Экспокоррекция ± помогает осветлить или затемнить кадр в автоматических режимах.</li><li>Для птиц используйте короткую выдержку и серийную съёмку.</li><li>Проверяйте резкость увеличением снимка на экране.</li></ul></div>
-<div class="card"><h3>Официальное руководство Nikon</h3><p><a href="https://download.nikonimglib.com/archive2/HsWfs00Itgyr01gXy0E10Dgvm832/D5200VRRM_%28Ru%2901.pdf" target="_blank" rel="noopener">Открыть русское руководство D5200 (PDF)</a></p><p><a href="https://downloadcenter.nikonimglib.com/" target="_blank" rel="noopener">Nikon Download Center</a></p></div></section>
-</main><footer>Nikon D5200 Photo Assistant · Неофициальный справочник. Сверяйте точные характеристики с руководством Nikon.</footer>
+<!-- ===== СЪЁМКА ===== -->
+<section id="shoot">
+  <h2>Объектив</h2>
+  <div class="row" id="lenses-pick"></div>
+
+  <h2>Сцена</h2>
+  <div class="grid" id="scenes"></div>
+
+  <div id="lightbox" class="hide">
+    <h2>Освещение</h2>
+    <select id="light">
+      <option value="sun">Яркое солнце</option>
+      <option value="cloud">Облачно</option>
+      <option value="shade">Тень / пасмурно</option>
+      <option value="low">Сумерки / рассвет</option>
+    </select>
+  </div>
+
+  <div class="card hide" id="res"></div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Быстрые ориентиры</h3>
+    <div class="quick">
+      <div><span class="note">Сидит</span><b>1/1000–1600</b></div>
+      <div><span class="note">Движется</span><b>1/1600–2000</b></div>
+      <div><span class="note">В полёте</span><b>1/2000–3200</b></div>
+      <div><span class="note">Крупный план</span><b>1/800–1250</b></div>
+    </div>
+    <p class="tip">Правило без штатива: 1 / (фокусное × 1,5). С VR можно длиннее на 2–4 ступени, но VR не останавливает движение объекта.</p>
+  </div>
+</section>
+
+<!-- ===== МОИ ОБЪЕКТИВЫ ===== -->
+<section id="lenses" class="hide">
+  <div class="card">
+    <h3>AF-S DX NIKKOR 18–55mm f/3.5–5.6G VR II</h3>
+    <span class="tag">Ваш кит</span><span class="tag">DX</span><span class="tag">VR 4 ступени</span>
+    <dl class="kv">
+      <dt>Эквивалент</dt><dd>27–82,5 мм</dd>
+      <dt>Диафрагма</dt><dd>f/3.5 (18) → f/5.6 (55)</dd>
+      <dt>Мин. дистанция</dt><dd>0,25 м (MF) / 0,28 м (AF)</dd>
+      <dt>Макс. увеличение</dt><dd>0,36×</dd>
+      <dt>Фильтр</dt><dd>52 мм</dd>
+      <dt>Вес</dt><dd>≈ 195 г</dd>
+      <dt>Без штатива</dt><dd>≈ 1/30 с (18 мм), 1/125 с (55 мм)</dd>
+    </dl>
+    <ul>
+      <li>Складной корпус — перед съёмкой выведите из LOCK.</li>
+      <li>Переключатель <b>A–M</b>. VR на штативе выключайте.</li>
+      <li>Резче всего на f/5.6–f/8. Открытая диафрагма — для боке и слабого света.</li>
+      <li>Отличный универсал для пейзажа, путешествий, повседневной съёмки и ближних планов.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>AF-S NIKKOR 200–500mm f/5.6E ED VR</h3>
+    <span class="tag">Ваш супертеле</span><span class="tag">FX</span><span class="tag">VR 4,5 ступени</span>
+    <dl class="kv">
+      <dt>Эквивалент на D5200</dt><dd>300–750 мм</dd>
+      <dt>Диафрагма</dt><dd>постоянная f/5.6</dd>
+      <dt>Мин. дистанция</dt><dd>2,2 м</dd>
+      <dt>Макс. увеличение</dt><dd>≈ 1:4,5</dd>
+      <dt>Фильтр</dt><dd>95 мм</dd>
+      <dt>Вес</dt><dd>≈ 2300 г (с кольцом)</dd>
+      <dt>Без штатива</dt><dd>рекомендуется 1/1000 с и короче</dd>
+    </dl>
+    <ul>
+      <li><b>M/A–M</b> — AF с ручной подстройкой или только MF.</li>
+      <li><b>FOCUS LIMIT</b>: FULL или ∞–6 м. Для птиц/зверей дальше 6 м ставьте ∞–6 м — AF заметно быстрее.</li>
+      <li><b>VR</b>: NORMAL (статика) / SPORT (движение и проводка). На штативе — OFF.</li>
+      <li>Тяжёлый: монопод или штатив, держите за штативное кольцо. Бленда HB-71. Есть Zoom Lock на 200 мм.</li>
+      <li>Совместим с TC-14E III (на D5200 AF может работать на f/8).</li>
+      <li>Идеален для птиц, дикой природы, спорта и авиации.</li>
+    </ul>
+  </div>
+  <p class="note">Оба объектива AF-S → полный автофокус на D5200 (в камере нет встроенного мотора).</p>
+</section>
+
+<!-- ===== КАТАЛОГ ===== -->
+<section id="catalog" class="hide">
+  <input type="search" id="lensSearch" placeholder="Поиск: 35mm, макро, теле, VR…">
+  <p class="note">Популярные AF-S объективы Nikon, совместимые с D5200. AF работает только с AF-S / AF-I / AF-P.</p>
+  <div id="catalogList"></div>
+</section>
+
+<!-- ===== КАМЕРА ===== -->
+<section id="cam" class="hide">
+  <div class="card">
+    <h3>Характеристики D5200</h3>
+    <dl class="kv">
+      <dt>Матрица</dt><dd>24,1 Мп CMOS DX (23,5×15,6 мм), кроп 1,5×</dd>
+      <dt>ISO</dt><dd>100–6400 + Hi1 (≈12800) + Hi2 (≈25600)</dd>
+      <dt>Выдержка</dt><dd>30 с – 1/4000 с + Bulb</dd>
+      <dt>Автофокус</dt><dd>39 точек (9 крестовых), Multi-CAM 4800DX</dd>
+      <dt>Серия</dt><dd>до 5 кадр/с</dd>
+      <dt>Вспышка</dt><dd>встроенная, синхронизация до 1/200 с</dd>
+      <dt>Экран</dt><dd>3″ поворотный, 921 тыс. точек</dd>
+      <dt>Видео</dt><dd>Full HD 1080p (до 60i/50i)</dd>
+      <dt>Аккумулятор</dt><dd>EN-EL14 / EN-EL14a</dd>
+      <dt>Карта</dt><dd>SD / SDHC / SDXC</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>Автофокус — подробно</h3>
+    <ul>
+      <li>Моторчика в камере нет → AF только с AF-S, AF-I, AF-P.</li>
+      <li><b>AF-S</b> — неподвижный объект (птица сидит, портрет).</li>
+      <li><b>AF-C</b> — движение (полёт, бег, дети).</li>
+      <li><b>AF-A</b> — камера сама переключает.</li>
+      <li>Зоны: одна точка · динамическая 9 / 21 / 39 · 3D-слежение · автовыбор.</li>
+      <li>Для птиц в полёте: AF-C + Dynamic 39 или 3D + серия CH.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Auto ISO (рекомендации)</h3>
+    <p style="margin:0 0 8px">Меню съёмки → Настройка чувствительности ISO → Включить автоматическое управление.</p>
+    <ul>
+      <li>Максимум ISO: 3200 (чище) или 6400 (больше света).</li>
+      <li>Минимальная выдержка: для 200–500 мм ставьте <b>1/1000 с</b> или Auto (на основе фокусного).</li>
+      <li>Для кита 18–55 достаточно 1/125–1/250 с.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Режимы съёмки</h3>
+    <ul>
+      <li><b>P</b> — программный авто (камера решает всё).</li>
+      <li><b>S</b> — приоритет выдержки (птицы, спорт, движение).</li>
+      <li><b>A</b> — приоритет диафрагмы (пейзаж, портрет, контроль ГРИП).</li>
+      <li><b>M</b> — полностью ручной (ночь, звёзды, луна, студия).</li>
+      <li>Сценарные: Портрет, Пейзаж, Дети, Спорт, Макро, Ночной портрет, Пляж/снег, Закат, Рассвет/сумерки и др.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== ПОГОДА ===== -->
+<section id="weather" class="hide">
+  <div class="card">
+    <h3>Подбор по условиям</h3>
+    <label>Освещение / погода</label>
+    <select id="conditions">
+      <option value="sun">Яркое солнце</option>
+      <option value="cloud">Облачно</option>
+      <option value="overcast">Пасмурно</option>
+      <option value="dawn">Рассвет / сумерки</option>
+      <option value="rain">Дождь / высокая влажность</option>
+      <option value="cold">Холод (около 0 °C и ниже)</option>
+      <option value="hot">Жара (+30 °C и выше)</option>
+    </select>
+    <label>Ветер</label>
+    <select id="wind">
+      <option value="calm">Слабый / отсутствует</option>
+      <option value="moderate">Умеренный</option>
+      <option value="strong">Сильный</option>
+    </select>
+    <div id="weatherResult" class="result-box"></div>
+  </div>
+
+  <div class="card">
+    <h3>Официальные условия (руководство Nikon)</h3>
+    <dl class="kv">
+      <dt>Температура</dt><dd>0 … +40 °C</dd>
+      <dt>Влажность</dt><dd>≤ 85 % (без конденсата)</dd>
+    </dl>
+    <p class="tip">Ниже 0 °C батарея садится быстрее. При резком переносе с холода в тепло образуется конденсат — опасен для электроники и объектива.</p>
+  </div>
+
+  <div class="card">
+    <h3>Практические меры</h3>
+    <ul>
+      <li><b>Холод:</b> запасной аккумулятор в тёплом кармане. Не вносите камеру сразу в теплое помещение — положите в закрытую сумку на 20–40 мин.</li>
+      <li><b>Дождь / пыль:</b> дождевик или пакет. Меняйте объективы только в укрытии. D5200 и большинство китовых объективов не имеют полной влагозащиты.</li>
+      <li><b>Ветер + 200–500:</b> короткая выдержка, монопод, VR SPORT при проводке.</li>
+      <li><b>Солнце:</b> бленда, следите за жёсткими тенями и контровым светом. Не оставляйте камеру в закрытой машине на солнцепёке.</li>
+      <li><b>Жара:</b> избегайте длительной серийной съёмки без пауз — возможен перегрев.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== ПРАВИЛА ===== -->
+<section id="rules" class="hide">
+  <div class="card">
+    <h3>Главные правила</h3>
+    <ul>
+      <li><b>Выдержка без штатива:</b> 1 / (фокусное × 1,5). С VR можно на 2–4 ступени длиннее.</li>
+      <li><b>ISO на D5200:</b> до 1600 почти чисто · 3200 приемлемо · 6400 — крайний случай (снимайте RAW).</li>
+      <li><b>Формат:</b> RAW (NEF) + JPEG Fine — максимум гибкости.</li>
+      <li><b>Экспокоррекция:</b> снег / пляж +1…+2 EV · тёмный объект / контровой −0,7…−1,3 EV.</li>
+      <li><b>Замер:</b> матричный (общие сцены) · точечный (контровой свет, птица на ярком небе).</li>
+      <li><b>Нет времени:</b> режим S или P · Auto ISO до 3200 · AF-C · серия CH.</li>
+      <li>Перед выходом: полный аккумулятор, свободная карта, чистая оптика, защита от дождя.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Птицы и дикая природа (ваш 200–500)</h3>
+    <ul>
+      <li>Сидит: S · 1/1000–1/1600 · f/5.6 · AF-S · VR NORMAL.</li>
+      <li>Движется / плывёт: S · 1/1600–1/2000 · AF-C Dynamic 21 · CH.</li>
+      <li>В полёте: S · 1/2000–1/3200 · AF-C Dynamic 39 / 3D · VR SPORT · CH.</li>
+      <li>FOCUS LIMIT ∞–6 м ускоряет захват.</li>
+      <li>Монопод сильно помогает при долгих сессиях.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Чек-лист перед съёмкой</h3>
+    <ol>
+      <li>Заряженный аккумулятор + запасной (особенно зимой).</li>
+      <li>Свободная карта памяти, формат RAW+JPEG.</li>
+      <li>Объектив установлен, крышки сняты, 18–55 разблокирован.</li>
+      <li>Режим S/A/M выбран, AF-S или AF-C выбран.</li>
+      <li>VR включён (если не на штативе).</li>
+      <li>Бленда надета, защита от дождя/пыли готова.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Официальные материалы Nikon</h3>
+    <ul>
+      <li><a href="https://download.nikonimglib.com/archive2/HsWfs00Itgyr01gXy0E10Dgvm832/D5200VRRM_%28Ru%2901.pdf" target="_blank" rel="noopener">Руководство D5200 (PDF, русский)</a></li>
+      <li><a href="https://downloadcenter.nikonimglib.com/" target="_blank" rel="noopener">Nikon Download Center</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>Неофициальный справочник · Сверяйте характеристики с официальным руководством Nikon</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');scrollTo(0,0)}));
-function bird(){let b=$('bird').value,l=$('light').value,ln=$('lens').value;let sh={still:'1/1000–1/1600 с',moving:'1/1600–1/2000 с',flight:'1/2000–1/3200 с',portrait:'1/800–1/1250 с'}[b];let iso={sun:'ISO 100–400',cloud:'ISO 400–800',shade:'ISO 800–1600',low:'ISO 1600–6400'}[l];$('birdResult').innerHTML=`<b>Режим:</b> S<br><b>Выдержка:</b> ${sh}<br><b>ISO:</b> ${iso}, при необходимости Auto ISO<br><b>Диафрагма:</b> ${ln==='long'?'f/5.6, если нужен максимум света':'по возможности f/5.6–f/8'}<br><b>Фокус:</b> ${b==='still'||b==='portrait'?'AF-S':'AF-C'}<br><b>Серия:</b> CH для движения`;}
-function weather(){let c=$('conditions').value,w=$('wind').value;let a={sun:'На солнце можно держать ISO ниже; следите за жёсткими тенями.',cloud:'Рассеянный свет часто даёт равномерную экспозицию; контролируйте выдержку.',overcast:'Света меньше: поднимите ISO или откройте диафрагму, сохраняя короткую выдержку.',dawn:'Свет слабый: используйте открытую диафрагму и Auto ISO, следите за смазом.'}[c];let v={calm:'Слабый ветер облегчает съёмку с длинным фокусным расстоянием.',moderate:'При умеренном ветре используйте устойчивую стойку.',strong:'При сильном ветре особенно важна короткая выдержка и надёжный хват.'}[w];$('weatherResult').textContent=a+' '+v;}
-['bird','light','lens'].forEach(id=>$(id).addEventListener('change',bird));['conditions','wind'].forEach(id=>$(id).addEventListener('change',weather));bird();weather();
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const LENS = {
+  kit:  {n:"18–55 VR II", f:55, note:"Универсал. Резче на f/5.6–f/8."},
+  tele: {n:"200–500 VR", f:500, note:"Постоянная f/5.6. Монопод/штатив."}
+};
+const LIGHT = {sun:"100–400", cloud:"400–800", shade:"800–1600", low:"1600–6400"};
+const SC = {
+  kit: [
+    {n:"Пейзаж, день", m:"A", a:"f/8–f/11", s:"по замеру", i:"100", af:"AF-S, одна точка", t:"Широкий угол 18–24 мм. Штатив при выдержке длиннее 1/30 с."},
+    {n:"Портрет", m:"A", a:"f/5.6 (55 мм)", s:"не длиннее MIN", i:"L", af:"AF-S, точка на глаз", t:"55 мм, отодвиньте человека от фона для лучшего боке."},
+    {n:"Помещение", m:"A", a:"открытая", s:"от 1/60 с", i:"1600–3200", af:"AF-S", t:"VR включён. Свет от окна лучше, чем высокий ISO."},
+    {n:"Закат", m:"A", a:"f/5.6–f/8", s:"по замеру", i:"200–800", af:"AF-S", t:"Экспокоррекция −0,3…−0,7 сохранит цвет неба."},
+    {n:"Ночь, штатив", m:"M", a:"f/8", s:"10–30 с", i:"100–200", af:"MF, Live View", t:"VR выключить, спуск по таймеру 2 с или пульт."},
+    {n:"Звёзды", m:"M", a:"f/3.5 (18 мм)", s:"15–18 с", i:"1600–3200", af:"MF, Live View ×10", t:"Наводите на яркую звезду. Дольше 18 с — звёзды дадут штрихи."},
+    {n:"Ближний план", m:"A", a:"f/5.6–f/8", s:"штатив или 1/250", i:"100–400", af:"AF-S или MF", t:"Мин. дистанция ≈ 25 см. Цветы, детали, предметка."},
+    {n:"Дети / движение", m:"S", a:"авто", s:"1/500–1/1000", i:"Auto до 3200", af:"AF-C, 3D или Dynamic", t:"Серия CH. Следите за глазами."}
+  ],
+  tele: [
+    {n:"Птица сидит", m:"S", a:"f/5.6", s:"1/1000–1/1600", i:"L", af:"AF-S, центр. точка", t:"VR NORMAL. Центр. точка при сложном фоне или маленькой птице."},
+    {n:"Птица идёт / плывёт", m:"S", a:"f/5.6", s:"1/1600–1/2000", i:"L", af:"AF-C, Dynamic 21", t:"Серия CH. Ведите с небольшим опережением."},
+    {n:"Птица в полёте", m:"S", a:"f/5.6", s:"1/2000–1/3200", i:"L", af:"AF-C, Dynamic 39 или 3D", t:"VR SPORT, серия CH. FOCUS LIMIT ∞–6 м ускорит фокус."},
+    {n:"Крупный план", m:"S", a:"f/5.6", s:"1/800–1/1250", i:"L", af:"AF-S", t:"Фокус строго на глаз. Глубина резкости очень малая."},
+    {n:"Зверь / дикая природа", m:"A", a:"f/5.6–f/8", s:"1/500–1/1000", i:"L", af:"AF-C", t:"Монопод. Следите за светом в глазах животного."},
+    {n:"Спорт / авиа", m:"S", a:"f/5.6", s:"1/1000–1/2000", i:"L", af:"AF-C, Dynamic", t:"Для пропеллеров 1/250–1/500, чтобы лопасти размывались. VR SPORT."},
+    {n:"Сумерки", m:"S", a:"f/5.6", s:"1/500 или короче", i:"3200–6400", af:"AF-C или AF-S", t:"Монопод обязателен. Снимайте в RAW — шум уберёте в обработке."},
+    {n:"Луна", m:"M", a:"f/8–f/11", s:"1/200–1/400", i:"200", af:"MF, Live View ×10", t:"Штатив, VR OFF, спуск по таймеру 2 с."}
+  ]
+};
+const DEN = [30,60,125,250,500,1000,2000];
+let K = "kit", S = null;
+
+const CATALOG = [
+  {name:"AF-S DX NIKKOR 10–24mm f/3.5–4.5G ED", type:"Широкий зум DX", f:"10–24", eq:"15–36", ap:"f/3.5–4.5", vr:false, note:"Ультраширокий для пейзажа и интерьеров."},
+  {name:"AF-S DX NIKKOR 12–24mm f/4G ED-IF", type:"Широкий зум DX", f:"12–24", eq:"18–36", ap:"f/4", vr:false, note:"Постоянная f/4, очень резкий."},
+  {name:"AF-S DX NIKKOR 16–80mm f/2.8–4E ED VR", type:"Стандартный зум DX", f:"16–80", eq:"24–120", ap:"f/2.8–4", vr:true, note:"Один из лучших DX-универсалов."},
+  {name:"AF-S DX NIKKOR 16–85mm f/3.5–5.6G ED VR", type:"Стандартный зум DX", f:"16–85", eq:"24–127", ap:"f/3.5–5.6", vr:true, note:"Хороший walk-around."},
+  {name:"AF-S DX NIKKOR 17–55mm f/2.8G ED-IF", type:"Стандартный зум DX", f:"17–55", eq:"25–82", ap:"f/2.8", vr:false, note:"Профессиональный постоянный f/2.8."},
+  {name:"AF-S DX NIKKOR 18–55mm f/3.5–5.6G VR II", type:"Кит DX", f:"18–55", eq:"27–82", ap:"f/3.5–5.6", vr:true, note:"Ваш кит-объектив."},
+  {name:"AF-S DX NIKKOR 18–105mm f/3.5–5.6G ED VR", type:"Стандартный зум DX", f:"18–105", eq:"27–157", ap:"f/3.5–5.6", vr:true, note:"Популярный расширенный кит."},
+  {name:"AF-S DX NIKKOR 18–140mm f/3.5–5.6G ED VR", type:"Стандартный зум DX", f:"18–140", eq:"27–210", ap:"f/3.5–5.6", vr:true, note:"Удобный travel-зум."},
+  {name:"AF-S DX NIKKOR 18–200mm f/3.5–5.6G ED VR II", type:"Суперзум DX", f:"18–200", eq:"27–300", ap:"f/3.5–5.6", vr:true, note:"Один объектив на всё."},
+  {name:"AF-S DX NIKKOR 18–300mm f/3.5–6.3G ED VR", type:"Суперзум DX", f:"18–300", eq:"27–450", ap:"f/3.5–6.3", vr:true, note:"Максимальный диапазон DX."},
+  {name:"AF-S DX NIKKOR 35mm f/1.8G", type:"Фикс DX", f:"35", eq:"52", ap:"f/1.8", vr:false, note:"Лёгкий и резкий «полтинник» для DX."},
+  {name:"AF-S DX NIKKOR 40mm f/2.8G Micro", type:"Макро DX", f:"40", eq:"60", ap:"f/2.8", vr:false, note:"Макро 1:1, очень компактный."},
+  {name:"AF-S DX NIKKOR 55–200mm f/4–5.6G ED VR II", type:"Телезум DX", f:"55–200", eq:"82–300", ap:"f/4–5.6", vr:true, note:"Лёгкий теле для начала."},
+  {name:"AF-S DX NIKKOR 55–300mm f/4.5–5.6G ED VR", type:"Телезум DX", f:"55–300", eq:"82–450", ap:"f/4.5–5.6", vr:true, note:"Дальше, чем 55–200."},
+  {name:"AF-S NIKKOR 14–24mm f/2.8G ED", type:"Широкий зум FX", f:"14–24", eq:"21–36", ap:"f/2.8", vr:false, note:"Легендарный ультраширокий."},
+  {name:"AF-S NIKKOR 16–35mm f/4G ED VR", type:"Широкий зум FX", f:"16–35", eq:"24–52", ap:"f/4", vr:true, note:"С VR, удобен на DX."},
+  {name:"AF-S NIKKOR 24–70mm f/2.8G ED", type:"Стандартный зум FX", f:"24–70", eq:"36–105", ap:"f/2.8", vr:false, note:"Профессиональный стандарт."},
+  {name:"AF-S NIKKOR 24–120mm f/4G ED VR", type:"Стандартный зум FX", f:"24–120", eq:"36–180", ap:"f/4", vr:true, note:"Универсальный с VR."},
+  {name:"AF-S NIKKOR 50mm f/1.8G", type:"Фикс FX", f:"50", eq:"75", ap:"f/1.8", vr:false, note:"Классика, портрет на DX."},
+  {name:"AF-S NIKKOR 50mm f/1.4G", type:"Фикс FX", f:"50", eq:"75", ap:"f/1.4", vr:false, note:"Светлее, мягче боке."},
+  {name:"AF-S NIKKOR 85mm f/1.8G", type:"Фикс FX", f:"85", eq:"127", ap:"f/1.8", vr:false, note:"Отличный портретный."},
+  {name:"AF-S NIKKOR 70–200mm f/2.8G ED VR II", type:"Телезум FX", f:"70–200", eq:"105–300", ap:"f/2.8", vr:true, note:"Профессиональный теле."},
+  {name:"AF-S NIKKOR 70–200mm f/4G ED VR", type:"Телезум FX", f:"70–200", eq:"105–300", ap:"f/4", vr:true, note:"Легче и дешевле версии 2.8."},
+  {name:"AF-S NIKKOR 70–300mm f/4.5–5.6G ED VR", type:"Телезум FX", f:"70–300", eq:"105–450", ap:"f/4.5–5.6", vr:true, note:"Популярный недорогой теле."},
+  {name:"AF-S NIKKOR 80–400mm f/4.5–5.6G ED VR", type:"Супертеле FX", f:"80–400", eq:"120–600", ap:"f/4.5–5.6", vr:true, note:"Альтернатива 200–500."},
+  {name:"AF-S NIKKOR 200–500mm f/5.6E ED VR", type:"Супертеле FX", f:"200–500", eq:"300–750", ap:"f/5.6", vr:true, note:"Ваш супертелеобъектив."},
+  {name:"AF-S NIKKOR 300mm f/4E PF ED VR", type:"Фикс теле FX", f:"300", eq:"450", ap:"f/4", vr:true, note:"Компактный 300 мм (Phase Fresnel)."},
+  {name:"AF-S Micro NIKKOR 60mm f/2.8G ED", type:"Макро FX", f:"60", eq:"90", ap:"f/2.8", vr:false, note:"Классическое макро 1:1."},
+  {name:"AF-S Micro NIKKOR 105mm f/2.8G IF-ED VR", type:"Макро FX", f:"105", eq:"157", ap:"f/2.8", vr:true, note:"Макро с отличным VR."}
+];
+
+function minS(f){
+  const x = f * 1.5;
+  for (let i = 0; i < DEN.length; i++) if (DEN[i] >= x) return "1/" + DEN[i] + " с";
+  return "1/2000 с";
+}
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+try {
+  const v = localStorage.getItem("d5200k");
+  if (v && LENS[v]) K = v;
+} catch(e){}
+
+function drawPick(){
+  $("lenses-pick").innerHTML = Object.keys(LENS).map(k =>
+    `<button class="chip" data-k="${k}" aria-pressed="${k===K}">${esc(LENS[k].n)}</button>`
+  ).join("");
+}
+function drawScenes(){
+  $("scenes").innerHTML = SC[K].map((s,i) =>
+    `<button class="sc" data-s="${i}" aria-pressed="${S===s}">${esc(s.n)}</button>`
+  ).join("");
+}
+function drawRes(){
+  const r = $("res");
+  if (!S) {
+    r.className = "card hide";
+    $("lightbox").className = "hide";
+    return;
+  }
+  $("lightbox").className = S.i === "L" ? "" : "hide";
+  const iso = S.i === "L" ? LIGHT[$("light").value] : S.i;
+  const sh = S.s.replace("MIN", minS(LENS[K].f));
+  let w = "";
+  if (S.i === "L" && $("light").value === "low") {
+    w = '<p class="warn">В сумерках ISO выше 3200 даёт заметный шум. Снимайте в RAW.</p>';
+  }
+  r.className = "card";
+  r.innerHTML = `
+    <h3>${esc(S.n)} · ${esc(LENS[K].n)}</h3>
+    ${w}
+    <dl class="kv">
+      <dt>Режим</dt><dd>${esc(S.m)}</dd>
+      <dt>Диафрагма</dt><dd>${esc(S.a)}</dd>
+      <dt>Выдержка</dt><dd>${esc(sh)}</dd>
+      <dt>ISO</dt><dd>${esc(iso)}</dd>
+      <dt>Автофокус</dt><dd>${esc(S.af)}</dd>
+      <dt>Мин. без штатива</dt><dd>${minS(LENS[K].f)} (без VR)</dd>
+    </dl>
+    <p class="tip">${esc(S.t)}</p>`;
+}
+
+function drawCatalog(q){
+  q = (q || "").toLowerCase().trim();
+  const list = CATALOG.filter(l => !q || (l.name + " " + l.type + " " + l.note).toLowerCase().includes(q));
+  $("catalogList").innerHTML = list.map(l => `
+    <div class="card">
+      <h3 style="font-size:15px;margin-bottom:6px">${esc(l.name)}</h3>
+      <span class="tag">${esc(l.type)}</span>
+      ${l.vr ? '<span class="tag">VR</span>' : ''}
+      <dl class="kv" style="margin-top:8px">
+        <dt>Фокусное</dt><dd>${esc(l.f)} мм (экв. ${esc(l.eq)})</dd>
+        <dt>Диафрагма</dt><dd>${esc(l.ap)}</dd>
+      </dl>
+      <p class="tip">${esc(l.note)}</p>
+    </div>`).join("") || '<p class="note">Ничего не найдено.</p>';
+}
+
+function weather(){
+  const c = $("conditions").value;
+  const w = $("wind").value;
+  const a = {
+    sun: "На солнце можно держать ISO ниже. Следите за жёсткими тенями и контровым светом. Используйте бленду.",
+    cloud: "Рассеянный свет часто даёт равномерную экспозицию. Контролируйте выдержку.",
+    overcast: "Света меньше — поднимите ISO или откройте диафрагму, сохраняя короткую выдержку.",
+    dawn: "Свет слабый: открытая диафрагма + Auto ISO. Следите за смазом. Штатив/монопод полезны.",
+    rain: "Защитите камеру и объектив (пакет/дождевик). Меняйте объективы только в укрытии. После съёмки просушите.",
+    cold: "Батарея садится быстрее — держите запасной в тепле. Не вносите камеру сразу в тёплое помещение.",
+    hot: "Не оставляйте на солнцепёке. Избегайте длительной серийной съёмки без пауз — возможен перегрев."
+  }[c];
+  const v = {
+    calm: "Слабый ветер облегчает съёмку с длинным фокусным.",
+    moderate: "При умеренном ветре используйте устойчивую стойку или монопод.",
+    strong: "При сильном ветре особенно важна короткая выдержка и надёжный хват / штатив."
+  }[w];
+  $("weatherResult").textContent = a + " " + v;
+}
+
+function tab(p){
+  ["shoot","lenses","catalog","cam","weather","rules"].forEach(x => {
+    $(x).className = x === p ? "" : "hide";
+  });
+  document.querySelectorAll("#nav .chip").forEach(b => {
+    b.classList.toggle("active", b.dataset.p === p);
+    b.setAttribute("aria-pressed", b.dataset.p === p);
+  });
+  scrollTo(0, 0);
+}
+
+$("nav").addEventListener("click", e => {
+  const b = e.target.closest("[data-p]");
+  if (b) tab(b.dataset.p);
+});
+$("lenses-pick").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]");
+  if (!b) return;
+  K = b.dataset.k;
+  S = null;
+  try { localStorage.setItem("d5200k", K); } catch(x){}
+  drawPick(); drawScenes(); drawRes();
+});
+$("scenes").addEventListener("click", e => {
+  const b = e.target.closest("[data-s]");
+  if (!b) return;
+  S = SC[K][+b.dataset.s];
+  drawScenes(); drawRes();
+  $("res").scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("light").addEventListener("change", drawRes);
+$("lensSearch").addEventListener("input", e => drawCatalog(e.target.value));
+$("conditions").addEventListener("change", weather);
+$("wind").addEventListener("change", weather);
+
+drawPick(); drawScenes(); drawRes(); drawCatalog(); weather();
+
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
