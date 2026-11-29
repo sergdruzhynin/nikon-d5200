@@ -39,6 +39,7 @@ footer{text-align:center;color:var(--m);font-size:12px;padding:20px}
 <option value="landscape">1. Пейзаж, день</option><option value="portrait">2. Портрет</option><option value="sport">3. Движение, спорт</option><option value="indoor">4. Помещение без вспышки</option><option value="sunset">5. Закат, вечер</option><option value="night">6. Ночь, штатив</option><option value="stars">7. Звёзды</option><option value="backlight">8. Против солнца</option><option value="macro">9. Макро, предметка</option><option value="flash">10. Со вспышкой</option><option value="birds">11. Птицы</option><option value="moon">12. Луна</option><option value="architecture">13. Архитектура, интерьер</option>
 </select>
 <div id="birdSubWrap" hidden><label>Подсценарий птиц</label><select id="sceneBird"><option value="perched">Сидящая птица</option><option value="moving">Птица движется</option><option value="branch">Птица на ветке</option><option value="flight">Птица в полёте</option></select></div>
+<div class="grid"><div><label>Освещение</label><select id="sceneLight"><option value="sun">Яркое солнце</option><option value="cloud">Облачно</option><option value="shade">Тень / пасмурно</option><option value="low">Сумерки / слабый свет</option></select></div><div><label>Объектив</label><select id="sceneLens"><option value="kit">Nikon 18–55mm f/3.5–5.6G VR II</option><option value="long">Nikon 200–500mm f/5.6E VR</option></select></div></div>
 <div id="sceneResult" class="result" aria-live="polite"></div></div>
 <div class="card"><h3>Как быстро улучшить результат</h3><ul><li><b>Сначала выдержка.</b> Для движения замораживайте объект короткой выдержкой; для пейзажа со штативом можно использовать длинную.</li><li><b>Затем диафрагма.</b> Открытая — больше света и меньше глубина резкости; f/8–f/11 — больше зона резкости, но нужно больше света.</li><li><b>ISO — по остаточному принципу.</b> Поднимайте ISO, если иначе выдержка слишком длинная. Лучше умеренный шум, чем смазанный кадр.</li><li><b>Проверяйте гистограмму.</b> На ярком небе и при контровом свете экран камеры может обманывать.</li><li><b>Снимайте тестовый кадр.</b> Увеличьте изображение на дисплее и проверьте резкость по важной детали — глазу, краю здания или поверхности Луны.</li></ul></div>
 </section>
@@ -81,9 +82,47 @@ birds:{lens:'См. четыре подсценария ниже; основно�
 moon:{lens:'200–500 мм на 500 мм; эквивалент угла обзора около 750 мм на FX',mode:'M',shutter:'1/125–1/250 с; при яркой полной Луне можно короче',aperture:'f/8',iso:'100–200',focus:'AF-S по краю диска или MF с увеличением Live View',meter:'Точечный или ручная экспозиция с проверкой гистограммы',vr:'На штативе VR обычно OFF; с рук ON',tip:'Луна ярче, чем кажется: не используйте длинную ночную выдержку. Снимайте RAW, сделайте серию с небольшим изменением выдержки. Атмосферная дымка ухудшает детализацию.',why:'Лунная поверхность освещена Солнцем. Короткая выдержка уменьшает смаз от движения Луны и дрожания длинного объектива.'},
 architecture:{lens:'18–55 мм на 18–35 мм',mode:'A',shutter:'Автоматически; со штатива может быть длинной',aperture:'f/8',iso:'100–400',focus:'AF-S, одиночная точка; для интерьера — по важной детали на средней дистанции',meter:'Матричный',vr:'VR ON с рук; OFF на штативе',tip:'Держите камеру горизонтально и вертикали параллельно краям кадра. На 18 мм не наклоняйте камеру вверх/вниз — вертикали начнут сходиться.',why:'f/8 помогает получить хорошую резкость по полю кадра; низкое ISO сохраняет детали.'}
 };
-function renderScene(){let id=$('scene').value,d=sceneData[id];$('birdSubWrap').hidden=id!=='birds';let extra='';if(id==='birds'){let b=$('sceneBird').value;let data={perched:['1/1000–1/1600 с','AF-S, одна точка','VR NORMAL','Птица неподвижна, но следите за дыханием и движением головы.'],moving:['1/1600–1/2500 с','AF-C, Dynamic 9/21','VR NORMAL или SPORT','Сопровождайте птицу и используйте серию CH.'],branch:['1/1250–1/1600 с','AF-S, одна точка','VR NORMAL','Учитывайте качание ветки; при ветре поднимите выдержку.'],flight:['1/2000–1/3200 с','AF-C, Dynamic 21/39','VR SPORT','Начинайте сопровождение заранее; CH, оставляйте место перед птицей.']}[b];extra=`<hr><b>Подсценарий:</b> ${$('sceneBird').selectedOptions[0].text}<br><b>Выдержка:</b> ${data[0]}<br><b>Фокус:</b> ${data[1]}<br><b>VR на 200–500:</b> ${data[2]}<br><b>Действие:</b> ${data[3]}`;}
-$('sceneResult').innerHTML=`<b>Объектив:</b> ${d.lens}<br><b>Режим диска:</b> ${d.mode}<br><b>Выдержка:</b> ${d.shutter}<br><b>Диафрагма:</b> ${d.aperture}<br><b>ISO:</b> ${d.iso}<br><b>Фокусировка:</b> ${d.focus}<br><b>Замер:</b> ${d.meter}<br><b>VR:</b> ${d.vr}<br><b>Практический совет:</b> ${d.tip}<br><b>Почему так:</b> ${d.why}${extra}`;}
-$('scene').addEventListener('change',renderScene);$('sceneBird').addEventListener('change',renderScene);renderScene();
+function renderScene(){
+let id=$('scene').value,d=sceneData[id],light=$('sceneLight').value,lens=$('sceneLens').value;
+$('birdSubWrap').hidden=id!=='birds';
+let lightText={sun:'Яркое солнце: начните с указанного ISO; при жёстком свете следите за пересветами и глубокими тенями.',cloud:'Облачно: света меньше, чем на солнце. При необходимости поднимите ISO на 1 ступень или откройте диафрагму.',shade:'Тень / пасмурно: используйте Auto ISO. Не удлиняйте выдержку, если объект движется.',low:'Сумерки / слабый свет: максимально откройте диафрагму и повышайте ISO. Для движущегося объекта сохраняйте короткую выдержку — шум предпочтительнее смаза.'}[light];
+let lensText, lensAdvice, aperture=d.aperture, focus=d.focus, vr=d.vr;
+if(lens==='kit'){
+ lensText='Nikon 18–55mm f/3.5–5.6G VR II';
+ lensAdvice='Используйте 18–24 мм для широкого кадра и 45–55 мм для более узкого. Максимальная светосила меняется от f/3.5 до f/5.6 при зумировании.';
+ if(['sport','birds','moon'].includes(id)) lensAdvice='Этот объектив короткофокусный. Он подойдёт только для близкого действия, птиц рядом или Луны в небольшом масштабе; удалённый объект крупно снять не получится.';
+ if(id==='stars') lensAdvice='Для звёзд установите 18 мм и f/3.5; фокус — вручную на бесконечность с проверкой по Live View.';
+ if(id==='macro') lensAdvice='Подойдёт для крупного плана, но это не объектив 1:1 macro. Минимальная дистанция около 28 см от плоскости матрицы.';
+ if(id==='moon') lensAdvice='Луна получится небольшим объектом в кадре. Для крупного изображения предпочтителен 200–500 мм.';
+ if(id==='birds') lensAdvice='Подходит для крупных птиц совсем рядом или кадра птицы в окружающей среде; удалённые птицы будут мелкими.';
+ aperture=(id==='stars'?'f/3.5 на 18 мм':id==='night'?'f/3.5–f/5.6':id==='indoor'?'максимально открытая f/3.5–f/5.6':d.aperture);
+ vr='VR ON с рук; OFF на устойчивом штативе';
+}else{
+ lensText='Nikon 200–500mm f/5.6E ED VR';
+ lensAdvice='Большой телевик: используйте 200–300 мм для более широкого кадра, 400–500 мм — для удалённых деталей. Минимальная диафрагма объектива — f/5.6.';
+ if(['landscape','architecture','stars','night','indoor','macro','flash'].includes(id)) lensAdvice='Для этого сюжета объектив слишком узкий и длиннофокусный: трудно уместить сцену, интерьер или близкий предмет. Выберите 18–55 мм.';
+ if(id==='portrait') lensAdvice='Подойдёт для портрета с большого расстояния на 200–300 мм; оставьте достаточно места и света.';
+ if(id==='sunset'||id==='backlight') lensAdvice='Используйте 200–500 мм для удалённых деталей и силуэтов. Не направляйте объектив на солнце и не смотрите на него через видоискатель.';
+ if(id==='birds'||id==='sport'||id==='moon') lensAdvice='Подходящий объектив для удалённых объектов. На длинном фокусном расстоянии особенно внимательно следите за выдержкой и точностью фокуса.';
+ aperture='f/5.6–f/8';
+ vr='VR ON с рук; NORMAL для обычной съёмки, SPORT для движения/проводки; на устойчивом штативе обычно OFF';
+}
+let iso=d.iso;
+if(light==='cloud') iso='Ориентир: '+(id==='stars'?'ISO 2000–4000':id==='night'?'ISO 200–800':id==='sport'||id==='birds'?'Auto ISO 800–3200':'ISO 200–800')+'; '+d.iso;
+if(light==='shade') iso='Ориентир: '+(id==='stars'?'ISO 2500–5000':id==='night'?'ISO 400–1600':id==='sport'||id==='birds'?'Auto ISO 1600–6400':'ISO 400–1600')+'; '+d.iso;
+if(light==='low') iso='Ориентир: '+(id==='stars'?'ISO 3200–6400':id==='night'?'ISO 800–3200':id==='sport'||id==='birds'?'Auto ISO 3200–6400':'Auto ISO 800–3200')+'; следите за шумом.';
+let shutter=d.shutter;
+if(light==='low'&&['sport','birds','portrait','indoor'].includes(id)) shutter+='; если кадр темноват, поднимите ISO, а не удлиняйте выдержку без необходимости';
+let extra='';
+if(id==='birds'){
+ let b=$('sceneBird').value;
+ let data={perched:['1/1000–1/1600 с','AF-S, одна точка','VR NORMAL','Птица неподвижна, но следите за движением головы.'],moving:['1/1600–1/2500 с','AF-C, Dynamic 9/21','VR NORMAL или SPORT','Сопровождайте птицу и используйте серию CH.'],branch:['1/1250–1/1600 с','AF-S, одна точка','VR NORMAL','Учитывайте качание ветки; при ветре поднимите выдержку.'],flight:['1/2000–1/3200 с','AF-C, Dynamic 21/39','VR SPORT','Начинайте сопровождение заранее; CH, оставляйте место перед птицей.']}[b];
+ shutter=data[0];focus=data[1];
+ extra=`<hr><b>Подсценарий:</b> ${$('sceneBird').selectedOptions[0].text}<br><b>Выдержка:</b> ${data[0]}<br><b>Фокус:</b> ${data[1]}<br><b>Стабилизация:</b> ${lens==='long'?data[2]:'VR ON с рук'}<br><b>Действие:</b> ${data[3]}`;
+}
+$('sceneResult').innerHTML=`<b>Выбранный объектив:</b> ${lensText}<br><b>Рекомендация по объективу:</b> ${lensAdvice}<br><b>Режим диска:</b> ${d.mode}<br><b>Выдержка:</b> ${shutter}<br><b>Диафрагма:</b> ${aperture}<br><b>ISO:</b> ${iso}<br><b>Фокусировка:</b> ${focus}<br><b>Замер:</b> ${d.meter}<br><b>VR:</b> ${vr}<br><b>Освещение:</b> ${lightText}<br><b>Практический совет:</b> ${d.tip}<br><b>Почему так:</b> ${d.why}${extra}`;
+}
+$('scene').addEventListener('change',renderScene);$('sceneBird').addEventListener('change',renderScene);$('sceneLight').addEventListener('change',renderScene);$('sceneLens').addEventListener('change',renderScene);renderScene();
 
 ['bird','light','lens'].forEach(id=>$(id).addEventListener('change',bird));['conditions','wind'].forEach(id=>$(id).addEventListener('change',weather));bird();weather();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
